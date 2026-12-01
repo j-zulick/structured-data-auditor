@@ -31,8 +31,9 @@ The default coordinator uses code to determine role eligibility and execution or
 ## Verify
 
 Run `npm run build`, `git diff --exit-code`, and `npm test`. The tests exercise the domain result, subprocess MCP protocol, cancellation and worker budgets, and a simulated model response.
+
+Based on the domain code from Innotui’s Evidence Workflow Suite at `8bc4bee4436d29e7599308a4e358bfb316188450`.
+
 ## Publication and release
 
 The [published releases](https://github.com/j-zulick/structured-data-auditor/releases) include the source archive, a local demo receipt, and SHA-256 checksums. The [verification workflow](.github/workflows/verify.yml) runs on pull requests and publishes only when a maintainer dispatches it with a verified `main` commit.
-
-Based on the domain code from Innotui’s Evidence Workflow Suite at `8bc4bee4436d29e7599308a4e358bfb316188450`.
