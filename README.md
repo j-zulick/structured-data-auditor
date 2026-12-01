@@ -30,23 +30,9 @@ The default coordinator uses code to determine role eligibility and execution or
 
 ## Verify
 
-Run `npm run build`, `git diff --exit-code`, and `npm test`. The tests exercise the domain result, subprocess MCP protocol, cancellation and worker budgets, and a simulated model response. The release workflow packages the source archive, a local demo receipt, and SHA-256 checksums.
-
-Based on the domain code from Innotui’s Evidence Workflow Suite at `8bc4bee4436d29e7599308a4e358bfb316188450`.
-
+Run `npm run build`, `git diff --exit-code`, and `npm test`. The tests exercise the domain result, subprocess MCP protocol, cancellation and worker budgets, and a simulated model response.
 ## Publication and release
 
-- Check the default branch, relevant PRs, tags, releases, assets, and workflow
-  triggers before publishing. Continue matching work. If the requested result
-  already exists, verify it and report the existing URL.
-- Keep documentation-only changes on the default branch through the normal
-  review process. Create a release when requested or when this repository's
-  distribution process requires one. Preserve published tags. If a write times
-  out, inspect the remote state before retrying.
-- Run this repository's required checks on the candidate being delivered.
-  Verify the actual user path. Open the rendered docs or demo, or download
-  and run the published asset when the task includes a release.
-- Lead public examples with the user, their decision, and a working result.
-  Label fixtures, recorded observations, and measured outcomes. Link evidence
-  for claims, preserve upstream credit, and review public files and assets
-  for confidential material and credentials.
+The [published releases](https://github.com/j-zulick/structured-data-auditor/releases) include the source archive, a local demo receipt, and SHA-256 checksums. The [verification workflow](.github/workflows/verify.yml) runs on pull requests and publishes only when a maintainer dispatches it with a verified `main` commit.
+
+Based on the domain code from Innotui’s Evidence Workflow Suite at `8bc4bee4436d29e7599308a4e358bfb316188450`.
