@@ -14,6 +14,30 @@ npm run agent --silent -- -
 
 Supply `{ "page": { ... }, "primary": { ... } }` or `{ "pages": [ ... ] }`. `primary` is optional for every page. The default run includes all four supported types and a deliberate headline mismatch.
 
+### Compare a headline mismatch with an invalid record
+
+Run this offline example with the bundled article facts. It submits two records in one batch.
+
+```sh
+node --input-type=module <<'JS' | npm run agent --silent -- -
+import { readFileSync } from 'node:fs';
+import { checkPage } from './src/check.mjs';
+
+const page = JSON.parse(readFileSync('fixtures/article.json', 'utf8'));
+const { entity } = checkPage({ page });
+
+console.log(JSON.stringify({ pages: [
+  { page, primary: { ...entity, headline: 'A different headline' } },
+  { page, primary: [] },
+] }));
+JS
+```
+
+- The first record returns `review_required` with `headline` in `audit.differences`. Compare that field with the supplied page title.
+- The second record returns `held` with reason `invalid_input`. This input expects a JSON-LD object for `primary`. Supply that object before comparing its fields.
+
+The batch returns `partial`, and the first record retains its generated markup and audit.
+
 ## Features
 
 - Generate `Article`, `BlogPosting`, `NewsArticle`, and `Car` JSON-LD with HTML-safe serialization and checks for known dates, author, and vehicle facts.
